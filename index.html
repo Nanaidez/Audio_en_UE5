@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Audio en Unreal Engine 5</title>
+ <link rel="stylesheet" href="styles.css">
+ <link href="https://dev.epicgames.com/documentation/unreal-engine/audio-in-unreal-engine-5" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<style>
+    body{
+        text-align: center;
+    }
+    p{
+        text-align: justify;
+        width: 50%;
+        margin-left: 25%;
+    }
+    
+    .switch{
+    margin-left: 20%;
+    position: relative;
+    width: 2.8%;
+    height: 20 px;
+    border: 2px solid rgb(134, 145, 169);
+    display: flex;
+    border-radius: 35px;
+    }
+    .slider{
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        background-color: rgb(94, 156, 207);
+    }
+    .checkbox{
+        display: none;
+    }
+    input:checked + .slider{
+        translate: 20px;
+    }
+    
+</style>
+</head>
+<body>
+    <label class="switch">
+            <input type="checkbox" class="checkbox">
+            <div class="slider"></div>
+    </label>
+
+<h1 class="estilos">Audio en Unreal Engine 5</h1>
+
+<img src="./assets/herobanner_metasounds.png.png" width="1000px">
+ <p> El Audio Mixer es el sistema de renderizado de audio multiplataforma y con todas las funciones de Unreal Engine.
+     Este poderoso sistema de audio se lanzo por primera vez en Fornite y despues fue agregado a Unreal Engine 4.24.</p>
+ <p> Desde su lanzamiento inicial, el Audio Mixer ha seguido evolucionando sus características heredadas y añadido funciones 
+    de renderizado de audio de nueva generación que brindan control y flexibilidad sin precedentes a los diseñadores de 
+    audio que trabajan en las experiencias en tiempo real.</p>
+ <p> Esta descripción general cubre tanto las características heredadas actuales como las funciones de nueva generación añadidas en 
+    Unreal Engine 5 (UE5). </p>
+
+ <h2 class="estilos"> Funciones Heredadas </h2>
+
+ <p> La base de las funciones de audio heredadas de Unreal Engine está formada por Sound Cues, Sound Classes y Sound Mixes. 
+    Estas características son compatibles con el nuevo Audio Mixer para facilitar la migración de proyectos al nuevo 
+    motor de audio. </p>
+
+<h2 class="estilos"> Sound Cues </h2>
+
+<p> Los Sound Cues son objetos de audio heredados de Unreal Engine. Son gráficos de parámetros de audio que permiten 
+    a los diseñadores reproducir fuentes de sonido y modificar varios parámetros, como el volumen y el tono.</p>
+<p> Los Sound Cues no son capaces de ofrecer control preciso al nivel de muestra (sample-accurate) ni permiten crear 
+    algoritmos arbitrarios de procesamiento digital de señales. El flujo de trabajo es principalmente manual, 
+    obligando a los diseñadores de audio a crear Sound Cues independientes para cada sonido.</p>
+<p> Por último, la incapacidad de manejar una sincronización y programación precisa del audio hace que la creación
+    de sonido procedural sea más complicada.</p>
+
+<h2 class="estilos"> Sound Classes y Sound Mixes</h2>
+
+<p> Los Sound Classes representan un set de parámetros estáticos asociados a sonidos específicos.</p>
+<p> Se utilizan para categorizar sonidos y aplicarles un set uniforme de parámetros dentro del proyecto. 
+    Debido a su naturaleza estática, los diseñadores de audio suelen terminar creando muchos Sound Classes similares 
+    para cubrir los diferentes casos de uso de proyectos grandes. Además, la depuración puede volverse compleja debido 
+    a la inconsistencias de herencia entre parámetros, donde algunos tienen prioridad sobre otros.</p>
+ <p> Los Sound Mixes permiten modificar dinámicamente un set de parámetros de audio durante la ejecución del juego.
+    Esto resulta útil para crear sonidos dinámicos que reaccionan a eventos de jugabilidad y otras condiciones. 
+    Sin embargo, también pueden complicar la depuración cuando se crean múltiples instancias del mismo Sound Mix y se 
+    combinan con los Sound Classes.</p>
+
+<h2 class="estilos"> Renderizado de audio en UE5</h2>
+
+<p> Muchas de las funciones desarrolladas para Audio Mixer amplían las características heredadas de Unreal Engine y 
+    solucionan los problemas mencionados anteriormente. Otras fueron creadas específicamente para proporcionar capacidades 
+    comparadas a las de herramientas profesionales de producción de audio.</p>
+
+<h2 class="estilos"> MetaSounds </h2>
+
+<p> Unreal Engine 5 introduce MetaSounds, un nuevo sistema de audio de alto rendimiento que ofrece a los diseñadores control 
+    total sobre la generación de gráficos de procesamiento digital de señales (DSP) para fuentes de sonido. 
+    MetaSounds posee las mismas capacidades que los Sound Cues e incorpora funciones de nueva generación que permiten 
+    crear experiencias de audio inmersivas.</p>
+<p> MetaSounds resuelve los problemas presentes en los Sound Cues y actúa como reemplazo de los objetos de audio predeterminados 
+    de Unreal Engine. A diferencia de los Sound Cues, MetaSounds es esencialmente un gráfico de renderizado DSP. 
+    Esto permite construir sistemas de audio procedural complejos con sincronización precisa a nivel de muestra y 
+    control a nivel del búfer de audio.</p>
+ <p>Además de sus capacidades de renderizado en tiempo real, MetaSounds mejora el flujo de trabajo mediante funciones como la 
+    composición de MetaSounds dentro de otros MetaSounds, soporte para plantillas e instanciación dinámica y estática 
+    de assets.</p>
+<p>También proporciona mejoras significativas de rendimiento respecto a los Sound Cues y ofrece una API completamente 
+   extensible para complementos de terceros.</p>
+
+
+<h2 class="estilos"> Audio Modulation</h2> 
+
+<p> En el sistema heredado de Unreal Engine, las Sound Classes definen parámetros globales estáticos y los Sound Mixes los 
+   modifican dinámicamente durante la ejecución. Sin embargo, estos parámetros están codificados de forma rígida y 
+   limitan su uso durante la jugabilidad.</p>
+<p> Audio Modulation representa la evolución de estas clases heredadas al transformar el control de parámetros en un 
+   sistema genérico de "parameter bus" (bus de parámetros). Cualquier elemento puede actuar como fuente de modulación 
+    y cualquier parámetro puede ser un destino de modulación.</p>
+<P> Los buses de parámetros pueden recibir múltiples fuentes de modulación, incluyendo clases Blueprint, mezclas de 
+    modulación y código de jugabilidad. Los destinos de modulación son los parámetros que reciben dichos cambios y 
+    pueden configurarse de diversas formas.</P>
+<p> Gracias a esto, los diseñadores pueden definir sus propios grupos de parámetros (equivalentes a Sound Classes) y 
+    controlarlos libremente (equivalentes a Sound Mixes).</p>
+
+<h2 class="estilos"> Quartz </h2>
+
+<p> Quartz es un conjunto de herramientas que incorpora sincronización de eventos de audio con precisión a nivel de 
+    muestra dentro de los Blueprints. Quartz se encarga de la complejidad de programar sonidos para reproducirse en 
+    momentos exactos y está diseñado para soportar sistemas musicales interactivos y procedurales.</p>
+<p> Además, Quartz envía eventos de sincronización precisos de vuelta a los Blueprints para coordinar la lógica del 
+    juego y los elementos visuales con el audio.</p>
+
+<h2 class="estilos">Audio Analysis</h2>
+
+<p>Audio Analysis es un conjunto de tecnologías que permite realizar análisis de audio tanto en tiempo real como fuera 
+de tiempo real.</p>
+<p>Estas herramientas funcionan junto con Niagara y los Blueprints, y proporcionan integración con el editor de Unreal 
+   Engine 5 para la creación de analizadores de experiencia de usuario (UX), herramientas de depuración y sistemas de 
+   análisis de audio en tiempo de ejecución que pueden influir en la jugabilidad y los gráficos.</p>
+
+
+<script>
+    let chbox = document.querySelector('.checkbox');
+    let body = document.body;
+
+    chbox.addEventListener('change', function(){
+
+        if (this.checked){
+            body.setAttribute('style','background-color:black;color: white');
+        } else{
+            body.setAttribute('style','background-color:white;color: black');
+        }
+    });
+
+</script>
+
+</body>
+</html>
